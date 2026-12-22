@@ -9,5 +9,12 @@
         }
       ]
     }
+  ],
+  "redirects": [
+    {
+      "source": "/admin",
+      "destination": "https://vision.leadrai.com/site-admin/site-2b65a32be27042eb58652af7184ff3eb7a79",
+      "permanent": false
+    }
   ]
 }
