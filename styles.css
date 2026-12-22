@@ -25,6 +25,8 @@
   --shadow-soft:0 1px 2px rgb(0 0 0 / .04), 0 12px 32px -8px rgb(0 0 0 / .12);
   --shadow-lift:0 2px 4px rgb(0 0 0 / .04), 0 28px 60px -20px rgb(20 33 61 / .26);
 
+  --section-pad:clamp(72px, 8vw, 112px);
+
   --shell:1180px;
   --gutter:clamp(18px, 4vw, 48px);
   --frame:clamp(16px, 2vw, 24px);
@@ -258,7 +260,7 @@ a{color:var(--ink); text-underline-offset:3px}
 
 /* --------------------------------------------------------- sections ----- */
 section{ scroll-margin-top:calc(var(--header-h) + 12px) }
-.coverage{padding:clamp(64px, 9vw, 120px) 0 clamp(40px, 6vw, 72px)}
+.coverage{padding-block:var(--section-pad) 0; padding-inline:0; margin-block:0}
 .coverage__head{
   display:grid; grid-template-columns:minmax(0,1fr) auto;
   gap:clamp(20px,3vw,48px); align-items:end;
@@ -312,7 +314,7 @@ section{ scroll-margin-top:calc(var(--header-h) + 12px) }
 }
 
 /* --------------------------------------------------------- media card --- */
-.media{padding:clamp(40px, 6vw, 80px) 0}
+.media{padding-block:var(--section-pad) 0; padding-inline:0; margin-block:0}
 .media__card{
   display:grid; grid-template-columns:1.08fr .92fr;
   background:var(--ink);
@@ -339,7 +341,7 @@ section{ scroll-margin-top:calc(var(--header-h) + 12px) }
 }
 
 /* --------------------------------------------------------- process ------ */
-.process{padding:clamp(56px, 8vw, 110px) 0}
+.process{padding-block:var(--section-pad) 0; padding-inline:0; margin-block:0}
 .process > .shell{
   background:#efece6;
   border-radius:24px;
@@ -370,7 +372,7 @@ section{ scroll-margin-top:calc(var(--header-h) + 12px) }
 .step__text p{margin:.55rem 0 0; color:var(--ink-soft); max-width:58ch}
 
 @media (max-width:620px){
-  .process > .shell{padding:44px 24px; border-radius:18px; margin:0 clamp(14px,4vw,22px)}
+  .process > .shell{padding:44px 24px; border-radius:18px}
   .steps{row-gap:48px}
   .step{grid-template-columns:1fr; gap:0}
   .step__num{font-size:72px; line-height:.85; margin-bottom:6px}
@@ -378,7 +380,7 @@ section{ scroll-margin-top:calc(var(--header-h) + 12px) }
 }
 
 /* --------------------------------------------------------- expect ------- */
-.expect{padding:clamp(20px, 3vw, 40px) 0 clamp(56px, 8vw, 110px)}
+.expect{padding-block:var(--section-pad); padding-inline:0; margin-block:0}
 .expect__grid{
   display:grid; grid-template-columns:1.1fr .9fr;
   gap:clamp(24px, 4vw, 64px);
