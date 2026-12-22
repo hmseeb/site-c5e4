@@ -244,6 +244,10 @@ a{color:var(--ink); text-underline-offset:3px}
   .hero__bar .btn{width:100%}
 }
 
+@media (max-width:600px){
+  .hero__img{object-position:50% 38%}
+}
+
 @media (max-width:520px){
   :root{--header-h:64px}
   .site-header__inner{gap:10px}
