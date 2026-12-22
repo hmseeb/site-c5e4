@@ -189,9 +189,7 @@ a{color:var(--ink); text-underline-offset:3px}
 }
 .hero__veil{
   position:absolute; inset:0; z-index:-1;
-  background:
-    linear-gradient(to top, rgba(10,18,36,.93) 0%, rgba(13,22,42,.86) 26%, rgba(16,27,50,.52) 52%, rgba(20,33,61,.12) 78%, rgba(20,33,61,.05) 100%),
-    linear-gradient(100deg, rgb(20 33 61 / .82) 0 44%, rgb(20 33 61 / .35) 68%, transparent 88%);
+  background: linear-gradient(100deg, rgb(20 33 61 / .86) 0%, rgb(20 33 61 / .55) 48%, rgb(20 33 61 / .12) 100%);
 }
 .hero__content{
   padding:clamp(24px, 4vw, 56px) clamp(22px, 4vw, 56px) clamp(18px, 2.4vw, 26px);
