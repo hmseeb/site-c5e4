@@ -346,10 +346,10 @@ section{ scroll-margin-top:calc(var(--header-h) + 12px) }
   padding:72px 64px;
 }
 .process > .shell > h2{margin-bottom:clamp(28px, 4vw, 52px); max-width:16ch}
-.steps{display:grid; gap:clamp(22px, 3vw, 40px); row-gap:72px}
+.steps{display:grid; gap:40px; row-gap:72px; max-width:860px; margin-inline:auto}
 .step{
-  display:grid; grid-template-columns:clamp(84px, 11vw, 170px) minmax(0,1fr);
-  gap:clamp(16px, 3vw, 44px);
+  display:grid; grid-template-columns:180px minmax(0,640px);
+  gap:40px;
   align-items:start;
   border:0;
   padding-bottom:0;
@@ -359,9 +359,9 @@ section{ scroll-margin-top:calc(var(--header-h) + 12px) }
 .step__num{
   margin:0;
   font-family:var(--serif);
-  font-size:clamp(3.4rem, 9vw, 7.5rem);
+  font-size:clamp(72px, 9vw, 140px);
   font-weight:500;
-  line-height:.86;
+  line-height:.85;
   letter-spacing:-.04em;
   color:var(--action-text);
   opacity:.9;
@@ -373,7 +373,7 @@ section{ scroll-margin-top:calc(var(--header-h) + 12px) }
   .process > .shell{padding:44px 24px; border-radius:18px; margin:0 clamp(14px,4vw,22px)}
   .steps{row-gap:48px}
   .step{grid-template-columns:1fr; gap:0}
-  .step__num{font-size:3.4rem; line-height:1; margin-bottom:6px}
+  .step__num{font-size:72px; line-height:.85; margin-bottom:6px}
   .step__text{padding-top:0}
 }
 
