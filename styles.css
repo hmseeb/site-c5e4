@@ -343,7 +343,7 @@ section{ scroll-margin-top:calc(var(--header-h) + 12px) }
 .process > .shell{
   background:#efece6;
   border-radius:24px;
-  padding:72px 64px;
+  padding:72px clamp(24px, 8vw, 160px);
 }
 .process > .shell > h2{margin-bottom:clamp(28px, 4vw, 52px); max-width:16ch}
 .steps{display:grid; gap:40px; row-gap:72px; max-width:860px; margin-inline:auto}
