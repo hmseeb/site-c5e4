@@ -257,6 +257,11 @@ a{color:var(--ink); text-underline-offset:3px}
   .brand__place{font-size:.6rem; letter-spacing:.1em; white-space:nowrap}
   .btn--sm{min-height:44px; padding:0 15px; font-size:.88rem}
 }
+@media (max-width:350px){
+  .site-header__inner, .brand{gap:8px}
+  .brand__mark{width:32px; height:32px; flex-basis:32px}
+  .site-header .btn--sm{padding:0 10px}
+}
 
 /* --------------------------------------------------------- sections ----- */
 section{ scroll-margin-top:calc(var(--header-h) + 12px) }
