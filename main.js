@@ -44,12 +44,6 @@
     }
   }
 
-  /* Plain HTML submission returns here with ?submitted=1 */
-  try {
-    var params = new URLSearchParams(window.location.search);
-    if (params.get('submitted') === '1') { showConfirmation(true); }
-  } catch (e) { /* older browsers: plain flow still works */ }
-
   /* ---------------------------------------------------- validation ----- */
   function setError(message, field) {
     if (!errorBox) { return; }
@@ -66,6 +60,15 @@
     }
   }
 
+  /* A US number (area code and exchange start 2-9), or an international one with a leading +. */
+  function phoneOk(value) {
+    var main = value.replace(/\s*(?:ext\.?|extension|x|#)\s*\d{1,6}\s*$/i, '');
+    if (!/^\+?[\d\s().\-]+$/.test(main)) { return false; }
+    var digits = main.replace(/\D/g, '');
+    if (main.charAt(0) === '+' && digits.charAt(0) !== '1') { return /^[2-9]\d{7,14}$/.test(digits); }
+    return /^1?[2-9]\d{2}[2-9]\d{6}$/.test(digits);
+  }
+
   function clearInvalid() {
     var marked = form.querySelectorAll('.is-invalid');
     for (var i = 0; i < marked.length; i++) {
@@ -77,6 +80,14 @@
     var nameEl = form.querySelector('#name');
     var phoneEl = form.querySelector('#phone');
     var emailEl = form.querySelector('#email');
+    var sending = false;
+
+    var setSending = function (on) {
+      sending = on;
+      var fields = form.querySelectorAll('input, textarea, button');
+      for (var i = 0; i < fields.length; i++) { fields[i].disabled = on; }
+      if (submitBtn) { submitBtn.textContent = on ? 'Sending…' : 'Request a quote'; }
+    };
 
     [nameEl, phoneEl, emailEl].forEach(function (el) {
       if (!el) { return; }
@@ -87,6 +98,7 @@
     });
 
     form.addEventListener('submit', function (event) {
+      if (sending) { event.preventDefault(); return; }
       clearInvalid();
       setError('');
 
@@ -94,7 +106,7 @@
       var phoneVal = phoneEl ? phoneEl.value.trim() : '';
       var emailVal = emailEl ? emailEl.value.trim() : '';
 
-      if (!nameVal) {
+      if (!/[^\s\d!-\/:-@\[-`{-~]/.test(nameVal)) {
         event.preventDefault();
         setError('Please add your name.', nameEl);
         return;
@@ -104,7 +116,12 @@
         setError('Please add a phone number or an email address — one of the two is enough.', phoneEl);
         return;
       }
-      if (emailVal && emailVal.indexOf('@') < 1) {
+      if (phoneVal && !phoneOk(phoneVal)) {
+        event.preventDefault();
+        setError('Please check the phone number. Include the area code.', phoneEl);
+        return;
+      }
+      if (emailVal && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(emailVal)) {
         event.preventDefault();
         setError('That email address looks incomplete.', emailEl);
         return;
@@ -124,10 +141,7 @@
       data.forEach(function (value, key) { payload[key] = value; });
       payload._page = window.location.href;
 
-      if (submitBtn) {
-        submitBtn.disabled = true;
-        submitBtn.textContent = 'Sending…';
-      }
+      setSending(true);
 
       fetch(ENDPOINT, {
         method: 'POST',
@@ -135,20 +149,18 @@
         body: JSON.stringify(payload)
       })
         .then(function (response) {
-          return response.json().catch(function () { return { ok: response.ok }; });
+          if (!response.ok) { throw new Error('rejected'); }
+          return response.json();
         })
         .then(function (result) {
-          if (result && result.ok) {
+          if (result && result.ok === true) {
             showConfirmation(true);
           } else {
             throw new Error('rejected');
           }
         })
         .catch(function () {
-          if (submitBtn) {
-            submitBtn.disabled = false;
-            submitBtn.textContent = 'Request a quote';
-          }
+          setSending(false);
           setError('That did not go through. Please try the button once more.');
         });
     });
